@@ -1,0 +1,43 @@
+[project]
+name = "quobly-backends"
+version = "0.0.1"
+requires-python = ">=3.14"
+
+dependencies = [
+    "alloy-qiskit-backend",
+    "alloy-gateway-client",
+]
+
+# Dependencies for running example notebooks
+[dependency-groups]
+notebooks = [
+  "jupyterlab",
+  "matplotlib",
+  "numpy",
+  "qiskit",
+  "qiskit_aer",
+  "pylatexenc",
+  "tqdm",
+  "spin-charac==0.1.0",
+  "spin-circuit==0.4.0",
+  "spin-spam==0.1.0"
+]
+
+# Dependencies without public repo nor public pypi package yet.
+# Vendored with source code.
+[tool.uv.sources]
+alloy-qiskit-backend = { path = "vendor/alloy-qiskit-backend" }
+alloy-gateway-client = { path = "vendor/alloy-gateway-client" }
+
+# Dependencies without public repo nor public pypi package yet.
+# Vendored with python package.
+[[tool.uv.index]]
+name = "vendor"
+url = "vendor"
+format = "flat"
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
+

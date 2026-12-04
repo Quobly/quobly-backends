@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+: "${ADAPTER_CLIENT_SERVER_ADDRESS:?Missing mandatory ADAPTER_CLIENT_SERVER_ADDRESS}"
+: "${ADAPTER_CLIENT_SCOPED_TOKEN:?Missing mandatory ADAPTER_CLIENT_SCOPED_TOKEN}"
+
+exec "$@"

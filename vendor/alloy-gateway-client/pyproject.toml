@@ -1,0 +1,62 @@
+[project]
+name = "alloy-gateway-client"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { email = "kadir.korkmaz@quobly.io" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "grpcio>=1.84.0",
+    "protobuf>=7.36.2",
+]
+
+[project.scripts]
+cli = "app.cli.main:main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
+
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.16.10",
+]
+
+[tool.ruff]
+line-length = 88
+exclude = [
+    "src/alloy_gateway_client/grpc/generated/",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "src/alloy_gateway_client/grpc/generated/*"
+]
+
+[tool.coverage.report]
+show_missing = true
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/app"]
