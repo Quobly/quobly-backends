@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { email = "kadir.korkmaz@quobly.io" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.13"
 dependencies = [
     "grpcio>=1.84.0",
     "protobuf>=7.36.2",

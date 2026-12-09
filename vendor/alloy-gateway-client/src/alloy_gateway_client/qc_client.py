@@ -61,6 +61,13 @@ class AsyncQCClient:
         self.device_instance_id = response.device_instance_id
 
     async def initialize(self) -> None:
+        """Initialize the client by resolving its device instance.
+
+        Raises:
+            AuthenticationError: If the authentication token is invalid.
+            DeviceInstanceNotFoundError: If the requested device instance does not exist.
+            DeviceInstanceNotLatestError: If the requested device instance is not the latest version.
+        """  # noqa: E501
         async with self._initialization_lock:
             if self.device_id is not None and self.device_instance_id is not None:
                 return
@@ -158,9 +165,22 @@ class QCClient:
         self._closed = False
 
     def initialize(self) -> None:
+        """Initialize the client by resolving its device instance.
+
+        Raises:
+            AuthenticationError: If the authentication token is invalid.
+            DeviceInstanceNotFoundError: If the requested device instance does not exist.
+            DeviceInstanceNotLatestError: If the requested device instance is not the latest version.
+        """  # noqa: E501
         self._async_runner.run(self._async_client.initialize())
 
     def get_job(self, non_blocking: bool = False) -> models.Job:
+        """Retrieve a pending job.
+
+        Args:
+            non_blocking: If True, return immediately if no job is available.
+            Otherwise, wait until a job becomes available.
+        """
         return self._async_runner.run(
             self._async_client.get_job(non_blocking=non_blocking)
         )
@@ -188,6 +208,16 @@ class QCClient:
                 job_id=job_id, execution_metrics=execution_metrics, errors=errors
             )
         )
+
+    @property
+    def device_id(self) -> UUID | None:
+        """Return the resolved device ID."""
+        return self._async_client.device_id
+
+    @property
+    def device_instance_id(self) -> UUID | None:
+        """Return the resolved device instance ID."""
+        return self._async_client.device_instance_id
 
     def close(self) -> None:
         if self._closed:

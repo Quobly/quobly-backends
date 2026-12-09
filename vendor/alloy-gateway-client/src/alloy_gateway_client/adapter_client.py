@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from typing import Any
 
 import grpc
@@ -78,7 +80,6 @@ class AsyncJobHandle:
 
         Raises:
             JobResultNotAvailableError: If the job result is not yet available.
-            GatewayClientError: If the request fails.
         """
 
         request = job_service_pb2.JobResultRequest(job_id=self.job_id)
@@ -103,6 +104,11 @@ class JobHandle:
         return self._async_runner.run(self._async_job_handle.get_status())
 
     def get_result(self) -> models.JobResult:
+        """Retrieve the result of the job.
+
+        Raises:
+            JobResultNotAvailableError: If the job result is not yet available.
+        """
         return self._async_runner.run(self._async_job_handle.get_result())
 
 
