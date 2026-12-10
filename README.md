@@ -12,7 +12,7 @@ Choose the container engine explicitly:
 
 ## Run
 
-Copy `notebooks.env.example` to `notebooks.env` and update its content.
+Copy `notebook.env.example` to `notebook.env` and update its content.
 
 ```sh
 ./run.sh --podman     # or --docker
