@@ -43,6 +43,7 @@ dependencies = [
     { name = "spin-charac" },
     { name = "spin-circuit" },
     { name = "spin-spam" },
+    { name = "tqdm" },
 ]
 
 [package.metadata]
@@ -56,6 +57,7 @@ requires-dist = [
     { name = "spin-charac", specifier = ">=0.1.0" },
     { name = "spin-circuit", specifier = ">=0.4.0" },
     { name = "spin-spam", specifier = ">=0.1.0" },
+    { name = "tqdm", specifier = ">=4.70.1" },
 ]
 
 [package.metadata.requires-dev]
