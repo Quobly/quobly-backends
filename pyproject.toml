@@ -2,6 +2,8 @@
 name = "quobly-backends"
 version = "1.0.1"
 requires-python = ">=3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 
 dependencies = [
     "alloy-qiskit-backend",
