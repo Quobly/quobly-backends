@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-set -euo pipefail
+set -eu
 
 . "$(dirname "$0")/engine.sh"
 select_engine "$@"
