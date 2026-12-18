@@ -5,10 +5,7 @@ requires-python = ">=3.14"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 
-dependencies = [
-    "alloy-qiskit-backend",
-    "alloy-gateway-client",
-]
+dependencies = ["alloy-qiskit-backend", "alloy-gateway-client"]
 
 # Dependencies for running example notebooks
 [dependency-groups]
@@ -33,26 +30,26 @@ alloy-qiskit-backend = { path = "vendor/alloy-qiskit-backend" }
 alloy-gateway-client = { path = "vendor/alloy-gateway-client" }
 
 [tool.uv]
-# Supply-chain cooldown: ignore registry uploads newer than 7 days.
+exclude-newer-package = {
+    # Supply-chain cooldown: ignore registry uploads newer than 7 days.
 # Applies to packages resolved from a registry (PyPI).
 #
 # Quobly-published packages escape the cooldown: add any Quobly package name
 # here so new releases from Quobly are never held back by the 7-day window.
 # uv has no "publisher" concept, so the exemption must be listed per-package.
-exclude-newer = "7 days"
-exclude-newer-package = {
-    # Quobly packages, currently vendored:
-    # - alloy-* are path sources under [tool.uv.sources] (already exempt from
-    #   registry cooldowns, listed here to cover future PyPI publication)
-    alloy-gateway-client = false,
-    alloy-qiskit-backend = false,
-    # - spin-* come from the flat vendor index which has no upload-time; they
-    #   MUST be exempted or the cooldown would make them unresolvable
-    spin-charac = false,
-    spin-circuit = false,
-    spin-spam = false,
+alloy-gateway-client = false,
+alloy-qiskit-backend = false,
+spin-charac = false,
+spin-circuit = false,
+spin-spam = false,
 }
 
+exclude-newer = "7 days"
+# Quobly packages, currently vendored:
+# - alloy-* are path sources under [tool.uv.sources] (already exempt from
+#   registry cooldowns, listed here to cover future PyPI publication)
+# - spin-* come from the flat vendor index which has no upload-time; they
+#   MUST be exempted or the cooldown would make them unresolvable
 # Dependencies without public repo nor public pypi package yet.
 # Vendored with python package.
 [[tool.uv.index]]
@@ -64,4 +61,3 @@ format = "flat"
 name = "pypi"
 url = "https://pypi.org/simple"
 default = true
-
