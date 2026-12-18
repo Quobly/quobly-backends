@@ -16,6 +16,7 @@ notebooks = [
   "jupyterlab",
   "matplotlib",
   "numpy",
+  "pint",
   "qiskit",
   "qiskit_aer",
   "pylatexenc",
