@@ -49,8 +49,6 @@ class AlloyBackend(BackendV2):
         shots = int(options.get("shots", self.options.shots))
 
 
-        print(serialized_circuits)
-
         job_handle: JobHandle = self.adapter_client.submit_job(
                 shots=shots,
                 generator="alloy-qiskit-backend-v1",
