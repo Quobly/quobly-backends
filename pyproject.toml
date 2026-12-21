@@ -30,21 +30,20 @@ alloy-qiskit-backend = { path = "vendor/alloy-qiskit-backend" }
 alloy-gateway-client = { path = "vendor/alloy-gateway-client" }
 
 [tool.uv]
-exclude-newer-package = {
-    # Supply-chain cooldown: ignore registry uploads newer than 7 days.
+exclude-newer = "7 days"
+
+# Supply-chain cooldown: ignore registry uploads newer than 7 days.
 # Applies to packages resolved from a registry (PyPI).
 #
 # Quobly-published packages escape the cooldown: add any Quobly package name
 # here so new releases from Quobly are never held back by the 7-day window.
 # uv has no "publisher" concept, so the exemption must be listed per-package.
-alloy-gateway-client = false,
-alloy-qiskit-backend = false,
-spin-charac = false,
-spin-circuit = false,
-spin-spam = false,
-}
-
-exclude-newer = "7 days"
+[tool.uv.exclude-newer-package]
+alloy-gateway-client = false
+alloy-qiskit-backend = false
+spin-charac = false
+spin-circuit = false
+spin-spam = false
 # Quobly packages, currently vendored:
 # - alloy-* are path sources under [tool.uv.sources] (already exempt from
 #   registry cooldowns, listed here to cover future PyPI publication)
