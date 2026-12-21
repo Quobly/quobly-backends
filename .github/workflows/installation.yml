@@ -1,7 +1,7 @@
 
 name: installation
 
-on: [push, pull_request]
+on: [pull_request]
 
 jobs:
   test:
@@ -20,4 +20,4 @@ jobs:
         run: |
           uv venv
           source .venv/bin/activate
-          uv pip install -e .[notebooks]
+          uv pip install -e . --group notebooks
